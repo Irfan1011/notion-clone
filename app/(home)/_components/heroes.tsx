@@ -1,19 +1,54 @@
-import Image from 'next/image'
+import Image from "next/image";
 
 const heroes = () => {
-
   return (
-    <article className="flex gap-8 place-content-center place-items-center">
-        <Image src="/hero1-light.png" alt="Writing Documents" width={200} height={200} className='dark:hidden'/>
-        <Image src="/hero1-dark.png" alt="Writing Documents" width={200} height={200} className='hidden dark:block'/>
+    <article className="max-w-250 w-full h-50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 place-content-center place-items-center relative">
+      <Image
+        src="/hero1-light.png"
+        alt="Writing Documents"
+        fill
+        sizes="(min-width: 40rem) 70%, 50%"
+        className="col-start-1 col-end-2 object-contain dark:hidden"
+      />
+      <Image
+        src="/hero1-dark.png"
+        alt="Writing Documents"
+        fill
+        sizes="(min-width: 40rem) 70%, 50%"
+        className="col-start-1 col-end-2 object-contain hidden dark:block"
+      />
 
-        <Image src="/hero2-light.png" alt="Writing Documents" width={180} height={180} className='hidden md:block dark:hidden'/>
-        <Image src="/hero2-dark.png" alt="Writing Documents" width={250} height={250} className='hidden md:dark:block'/>
+      <Image
+        src="/hero2-light.png"
+        alt="Writing Documents"
+        fill
+        sizes="(min-width: 40rem) 70%, 50%"
+        className="col-start-2 col-end-3 object-contain hidden md:block dark:hidden"
+      />
+      <Image
+        src="/hero2-dark.png"
+        alt="Writing Documents"
+        fill
+        sizes="(min-width: 40rem) 70%, 50%"
+        className="col-start-2 col-end-3 object-contain hidden md:dark:block"
+      />
 
-        <Image src="/hero3-light.png" alt="Writing Documents" width={200} height={200} className='hidden lg:block dark:hidden'/>
-        <Image src="/hero3-dark.png" alt="Writing Documents" width={200} height={200} className='hidden lg:dark:block'/>
+      <Image
+        src="/hero3-light.png"
+        alt="Writing Documents"
+        fill
+        sizes="(min-width: 40rem) 70%, 50%"
+        className="col-start-3 col-end-4 object-contain hidden lg:block dark:hidden"
+      />
+      <Image
+        src="/hero3-dark.png"
+        alt="Writing Documents"
+        fill
+        sizes="(min-width: 40rem) 70%, 50%"
+        className="col-start-3 col-end-4 object-contain hidden lg:dark:block"
+      />
     </article>
-  )
-}
+  );
+};
 
-export default heroes
+export default heroes;

@@ -21,8 +21,9 @@
       }
     ],
     "paths": {
-      "@components/*": ["./components/*"],
+      "@providers/*": ["./components/providers/*"],
       "@ui/*": ["./components/ui/*"],
+      "@components/*": ["./components/*"],
       "@/*": ["./*"]
     }
   },
