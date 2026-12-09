@@ -4,6 +4,9 @@ import { ComponentRef, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ChevronsLeft, MenuIcon } from "lucide-react";
 
+import { useIsMobile } from "@hooks/useIsMobile";
+import UserItem from "./UserItem";
+
 const Sidebar = () => {
   const isResizingRef = useRef(false);
   const sidebarRef = useRef<ComponentRef<"aside">>(null);
@@ -14,6 +17,11 @@ const Sidebar = () => {
   });
   const [isResseting, setIsResetting] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const isMobile = useIsMobile();
+
+  useEffect(() => {
+    isMobile ? collapse() : resetWidth();
+  }, [isMobile]);
 
   useEffect(() => {
     localStorage.setItem("sidebarWidth", `${defaultWidth}`);
@@ -56,17 +64,14 @@ const Sidebar = () => {
       setDefaultWidth(maxWidth);
     }
 
-    if (sidebarRef.current && navbarRef.current) {
-      sidebarRef.current.style.width = `${newWidth}px`;
-      setDefaultWidth(newWidth);
-    }
+    if (sidebarRef.current && navbarRef.current) setDefaultWidth(newWidth);
   };
 
   const resetWidth = () => {
     if (!sidebarRef.current || !navbarRef.current) return;
 
     setIsResetting(true);
-    sidebarRef.current.style.width = "240px";
+    sidebarRef.current.style.setProperty("display", "block");
     navbarRef.current.style.setProperty("display", "none");
     setDefaultWidth(240);
     setIsResetting(false);
@@ -76,7 +81,6 @@ const Sidebar = () => {
     if (!sidebarRef.current || !navbarRef.current) return;
 
     setIsCollapsed(true);
-    sidebarRef.current.style.width = "0";
     navbarRef.current.style.setProperty("display", "block");
     setDefaultWidth(0);
     setIsCollapsed(false);
@@ -100,7 +104,7 @@ const Sidebar = () => {
         >
           <ChevronsLeft />
         </div>
-        <div>Action Items</div>
+        <UserItem />
         <div className="mt-4">Documents</div>
         <div
           className="w-1 h-full bg-primary/10 opacity-0 group-hover/sidebar:opacity-100 transition cursor-ew-resize absolute top-0 right-0"
@@ -111,7 +115,9 @@ const Sidebar = () => {
       <nav
         ref={navbarRef}
         onClick={resetWidth}
-        className="hidden w-fit h-fit mt-2 p-2 rounded-md cursor-pointer absolute top-2 left-2 hover:bg-primary/10"
+        className={cn(
+          "hidden w-fit h-fit mt-2 p-2 rounded-md cursor-pointer absolute top-2 left-2 hover:bg-primary/10",
+        )}
       >
         <MenuIcon />
       </nav>
