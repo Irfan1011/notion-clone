@@ -1,9 +1,11 @@
 "use client";
 
 import { ComponentRef, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import { ChevronsLeft, MenuIcon } from "lucide-react";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
+import { cn } from "@/lib/utils";
 import { useIsMobile } from "@hooks/useIsMobile";
 import UserItem from "./UserItem";
 
@@ -18,6 +20,8 @@ const Sidebar = () => {
   const [isResseting, setIsResetting] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const isMobile = useIsMobile();
+
+  const documents = useQuery(api.documents.get);
 
   useEffect(() => {
     isMobile ? collapse() : resetWidth();
@@ -105,7 +109,9 @@ const Sidebar = () => {
           <ChevronsLeft />
         </div>
         <UserItem />
-        <div className="mt-4">Documents</div>
+        <div className="mt-4">
+          {documents && documents.map((d) => <p key={d._id}>{d.title}</p>)}
+        </div>
         <div
           className="w-1 h-full bg-primary/10 opacity-0 group-hover/sidebar:opacity-100 transition cursor-ew-resize absolute top-0 right-0"
           onMouseDown={handleMouseDown}

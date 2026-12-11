@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { PlusCircle } from "lucide-react";
 
-import { Button } from "@ui/button";
+import CreateDocument from "./_components/create-document";
 
 export const instant = false;
 
@@ -24,9 +23,7 @@ const Documents = () => {
           className="object-cover hidden dark:block"
         />
       </div>
-      <Button variant="outline" className="capitalize cursor-pointer">
-        <PlusCircle /> Create New Document
-      </Button>
+      <CreateDocument />
     </div>
   );
 };

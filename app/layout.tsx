@@ -6,6 +6,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@providers/theme-provider";
 import ConvexClientProvider from "@providers/ConvexClientProvider";
+import { Toaster } from "@ui/toast";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               enableSystem
               disableTransitionOnChange
             >
+              <Toaster />
               <main className="w-full h-full">{children}</main>
             </ThemeProvider>
           </ConvexClientProvider>
