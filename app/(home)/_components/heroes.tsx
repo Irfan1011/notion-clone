@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const heroes = () => {
+const Heroes = () => {
   return (
     <article className="max-w-250 w-full h-50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 place-content-center place-items-center relative">
       <Image
@@ -51,4 +51,4 @@ const heroes = () => {
   );
 };
 
-export default heroes;
+export default Heroes;

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import CreateDocument from "./_components/create-document";
+import CreateDocument from "./_components/CreateDocument";
 
 export const instant = false;
 

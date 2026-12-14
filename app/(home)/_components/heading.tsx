@@ -18,7 +18,7 @@ const HEADINGLABELSDATA = [
   { label: "Scale", background: "bg-stone-100", dot: "bg-stone-300" },
 ];
 
-const heading = () => {
+const Heading = () => {
   const { isLoading, isAuthenticated } = useConvexAuth();
   const [heading, setHeading] = useState(HEADINGLABELSDATA[0]);
 
@@ -74,4 +74,4 @@ const heading = () => {
   );
 };
 
-export default heading;
+export default Heading;
