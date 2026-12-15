@@ -1,14 +1,14 @@
 "use client";
 
-import { useMutation, useQuery } from "convex/react";
-import { ChevronDown, PlusCircle, Search } from "lucide-react";
+import { useMutation } from "convex/react";
+import { PlusCircle, Search } from "lucide-react";
 
 import { api } from "@/convex/_generated/api";
 import { toast } from "@ui/toast";
 import SidebarItem from "./SidebarItem";
+import DocumentList from "./DocumentList";
 
 const SidebarItems = () => {
-  const getDocuments = useQuery(api.documents.get);
   const createDocument = useMutation(api.documents.create);
 
   const handleAddDocument = () => {
@@ -31,16 +31,7 @@ const SidebarItems = () => {
       </SidebarItem>
 
       <div className="mt-4">
-        {getDocuments &&
-          getDocuments.map((d) => (
-            <SidebarItem
-              key={d._id}
-              icon={ChevronDown}
-              onHandleAction={() => {}}
-            >
-              {d.title}
-            </SidebarItem>
-          ))}
+        <DocumentList />
       </div>
     </>
   );
