@@ -52,13 +52,16 @@ const DocumentList = ({ parentId, level = 0 }: DocumentListProps) => {
         className={cn(
           "hidden text-sm font-medium text-muted-foreground",
           isExpanded && "last:block",
-          level >= 0 && `pl-[${level * 12 + 28}px]`,
         )}
+        style={{ paddingLeft: `${level + 40}px` }}
       >
         No Pages Inside
       </p>
       {documents.map((document) => (
-        <div key={document._id}>
+        <div
+          key={document._id}
+          style={{ paddingLeft: `${level > 0 ? level + 12 : 0}px` }}
+        >
           <SidebarItem
             id={document._id}
             documentIcon={document.icon}
