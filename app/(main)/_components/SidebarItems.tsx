@@ -1,10 +1,11 @@
 "use client";
 
 import { useMutation } from "convex/react";
-import { PlusCircle, Search } from "lucide-react";
+import { PlusCircle, Search, Trash } from "lucide-react";
 
 import { api } from "@/convex/_generated/api";
 import { toast } from "@ui/toast";
+import { Popover, PopoverTrigger, PopoverContent } from "@ui/popover";
 import SidebarItem from "./SidebarItem";
 import DocumentList from "./DocumentList";
 
@@ -32,6 +33,19 @@ const SidebarItems = () => {
 
       <div className="mt-4">
         <DocumentList />
+        <Popover>
+          <PopoverTrigger
+            nativeButton={false}
+            render={
+              <div role="button">
+                <SidebarItem icon={Trash} className="hover:text-red-500">
+                  Recycle Bin
+                </SidebarItem>
+              </div>
+            }
+          />
+          <PopoverContent side="right">Trash Box</PopoverContent>
+        </Popover>
       </div>
     </>
   );

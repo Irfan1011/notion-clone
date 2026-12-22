@@ -28,17 +28,19 @@ import {
 
 type SidebarItemProps = {
   children: ReactNode;
+  className?: string;
   icon: LucideIcon;
   id?: Id<"documents">;
   documentIcon?: string;
   isActive?: boolean;
   isExpanded?: boolean;
-  onHandleAction: () => void;
+  onHandleAction?: () => void;
   onHandleExpand?: () => void;
 };
 
 const SidebarItem = ({
   children,
+  className,
   icon: Icon,
   id,
   documentIcon,
@@ -49,6 +51,7 @@ const SidebarItem = ({
 }: SidebarItemProps) => {
   const { user } = useUser();
   const create = useMutation(api.documents.create);
+  const archived = useMutation(api.documents.archived);
 
   const ChevronIcon = isExpanded ? ChevronDown : ChevronRight;
 
@@ -74,12 +77,28 @@ const SidebarItem = ({
     });
   };
 
+  const handleArchived = (
+    event: React.MouseEvent<HTMLDivElement, MouseEvent>,
+  ) => {
+    event.stopPropagation();
+
+    if (!id) return;
+    const promise = archived({ id });
+
+    toast.promise(promise, {
+      loading: "Moving to trash...",
+      success: "Document moved to trash",
+      error: "Error while archived document",
+    });
+  };
+
   return (
     <Button
       variant="ghost"
       className={cn(
         `group w-full h-8 px-4 justify-start rounded-none capitalize text-muted-foreground/50 cursor-pointer hover:bg-primary/5`,
         isActive && "bg-primary/5 text-primary",
+        className,
       )}
       onClick={onHandleAction}
     >
@@ -117,7 +136,10 @@ const SidebarItem = ({
                 nativeButton={false}
               />
               <DropdownMenuContent className="w-60" align="start" side="right">
-                <DropdownMenuItem className="cursor-pointer">
+                <DropdownMenuItem
+                  className="cursor-pointer"
+                  onClick={handleArchived}
+                >
                   <Trash className="w-4 h-4" />
                   Delete
                 </DropdownMenuItem>

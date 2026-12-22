@@ -80,3 +80,64 @@ export const archived = mutation({
     return document;
   },
 });
+
+export const getTrash = query({
+  handler: async (ctx) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) throw new Error("Unauthenticated");
+
+    const userId = identity.subject;
+
+    const documents = await ctx.db
+      .query("documents")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .filter((q) => q.eq(q.field("isArchived"), true))
+      .order("desc")
+      .collect();
+
+    return documents;
+  },
+});
+
+export const restore = mutation({
+  args: { id: v.id("documents") },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) throw new Error("Unauthenticated");
+
+    const userId = identity.subject;
+
+    const existingDocument = await ctx.db.get("documents", args.id);
+
+    if (!existingDocument) throw new Error("Document Not Found");
+
+    if (existingDocument.userId !== userId) throw new Error("Unauthorized");
+
+    const recursive = async (documentId: Id<"documents">) => {
+      if (documentId === undefined) return;
+
+      const children = await ctx.db
+        .query("documents")
+        .withIndex("by_user_parent", (q) =>
+          q.eq("userId", userId).eq("parentDocument", documentId),
+        )
+        .collect();
+
+      for (const child of children) {
+        await ctx.db.patch("documents", child._id, { isArchived: false });
+
+        await recursive(child._id);
+      }
+    };
+
+    const document = await ctx.db.patch("documents", args.id, {
+      isArchived: false,
+    });
+
+    await recursive(args.id);
+
+    return document;
+  },
+});

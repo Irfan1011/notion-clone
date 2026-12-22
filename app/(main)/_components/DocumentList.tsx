@@ -48,15 +48,17 @@ const DocumentList = ({ parentId, level = 0 }: DocumentListProps) => {
 
   return (
     <>
-      <p
-        className={cn(
-          "hidden text-sm font-medium text-muted-foreground",
-          isExpanded && "last:block",
-        )}
-        style={{ paddingLeft: `${level + 40}px` }}
-      >
-        No Pages Inside
-      </p>
+      {level > 0 && (
+        <p
+          className={cn(
+            "hidden text-sm font-medium text-muted-foreground",
+            isExpanded && "last:block",
+          )}
+          style={{ paddingLeft: `${level + 40}px` }}
+        >
+          No Pages Inside
+        </p>
+      )}
       {documents.map((document) => (
         <div
           key={document._id}
