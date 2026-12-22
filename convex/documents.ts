@@ -141,3 +141,24 @@ export const restore = mutation({
     return document;
   },
 });
+
+export const remove = mutation({
+  args: { id: v.id("documents") },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) throw new Error("Unauthenticated");
+
+    const userId = identity.subject;
+
+    const existingDocument = await ctx.db.get("documents", args.id);
+
+    if (!existingDocument) throw new Error("Document Not Found");
+
+    if (existingDocument.userId !== userId) throw new Error("Unauthorized");
+
+    const document = await ctx.db.delete("documents", args.id);
+
+    return document;
+  },
+});

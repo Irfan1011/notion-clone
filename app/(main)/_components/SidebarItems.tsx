@@ -8,6 +8,7 @@ import { toast } from "@ui/toast";
 import { Popover, PopoverTrigger, PopoverContent } from "@ui/popover";
 import SidebarItem from "./SidebarItem";
 import DocumentList from "./DocumentList";
+import TrashBox from "./TrashBox";
 
 const SidebarItems = () => {
   const createDocument = useMutation(api.documents.create);
@@ -44,7 +45,9 @@ const SidebarItems = () => {
               </div>
             }
           />
-          <PopoverContent side="right">Trash Box</PopoverContent>
+          <PopoverContent side="right">
+            <TrashBox />
+          </PopoverContent>
         </Popover>
       </div>
     </>
