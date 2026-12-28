@@ -4,6 +4,8 @@ import { useMutation } from "convex/react";
 import { PlusCircle, Search, Trash } from "lucide-react";
 
 import { api } from "@/convex/_generated/api";
+import { useAppDispatch } from "@/lib/hooks";
+import { onOpen } from "@/lib/features/searchSlice";
 import { toast } from "@ui/toast";
 import { Popover, PopoverTrigger, PopoverContent } from "@ui/popover";
 import SidebarItem from "./SidebarItem";
@@ -12,6 +14,7 @@ import TrashBox from "./TrashBox";
 
 const SidebarItems = () => {
   const createDocument = useMutation(api.documents.create);
+  const dispatch = useAppDispatch();
 
   const handleAddDocument = () => {
     const promise = createDocument({ title: "Untitled" });
@@ -25,8 +28,8 @@ const SidebarItems = () => {
 
   return (
     <>
-      <SidebarItem icon={Search} onHandleAction={() => {}}>
-        Search
+      <SidebarItem icon={Search} onHandleAction={() => dispatch(onOpen())}>
+        Search <span className="ml-auto text-xs">⌘K</span>
       </SidebarItem>
       <SidebarItem icon={PlusCircle} onHandleAction={handleAddDocument}>
         Add Document
