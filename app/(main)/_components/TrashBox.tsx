@@ -9,6 +9,7 @@ import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { toast } from "@ui/toast";
 import { Input } from "@ui/input";
+import ModalDialog from "@components/ModalDialog";
 
 const TrashBox = () => {
   const router = useRouter();
@@ -65,7 +66,7 @@ const TrashBox = () => {
         />
       </div>
       <div className="mt-2">
-        {filteredDocument === undefined && (
+        {(filteredDocument === undefined || filteredDocument.length <= 0) && (
           <p className="p-4 text-center text-muted-foreground">
             No document found.
           </p>
@@ -87,13 +88,16 @@ const TrashBox = () => {
                 >
                   <Undo className="w-4 h-4 text-muted-foreground" />
                 </div>
-                <div
-                  role="button"
-                  onClick={() => handleRemoveDocument(document._id)}
-                  className="p-2 rounded-sm cursor-pointer hover:bg-neutral-300/50 dark:hover:bg-neutral-600/50"
+                <ModalDialog
+                  onConfirm={() => handleRemoveDocument(document._id)}
                 >
-                  <Trash className="w-4 h-4 text-muted-foreground" />
-                </div>
+                  <div
+                    role="button"
+                    className="p-2 rounded-sm cursor-pointer hover:bg-neutral-300/50 dark:hover:bg-neutral-600/50"
+                  >
+                    <Trash className="w-4 h-4 text-muted-foreground" />
+                  </div>
+                </ModalDialog>
               </div>
             </div>
           ))}
