@@ -96,7 +96,7 @@ const SidebarItem = ({
     <Button
       variant="ghost"
       className={cn(
-        `group w-full h-8 px-4 justify-start rounded-none capitalize text-muted-foreground/50 cursor-pointer hover:bg-primary/5`,
+        `group w-full h-8 px-4 justify-start rounded-none text-muted-foreground/50 cursor-pointer hover:bg-primary/5`,
         isActive && "bg-primary/5 text-primary",
         className,
       )}

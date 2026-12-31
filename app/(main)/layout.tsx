@@ -1,18 +1,16 @@
 "use client";
 
 import { redirect } from "next/navigation";
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 import { useConvexAuth } from "convex/react";
-import { Provider } from "react-redux";
 
-import { makeStore, AppStore } from "@/lib/store";
 import { Spinner } from "@ui/spinner";
 import Sidebar from "./_components/Sidebar";
 import SearchCommand from "@components/SearchCommand";
+import StoreProvider from "@providers/StoreProvider";
 
 const MainLayout = ({ children }: { children: ReactNode }) => {
   const { isLoading, isAuthenticated } = useConvexAuth();
-  const [store] = useState<AppStore>(makeStore);
 
   if (isLoading)
     return (
@@ -26,11 +24,11 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
 
   return (
     <main className="w-full h-full flex gap-4">
-      <Provider store={store}>
+      <StoreProvider>
         <Sidebar />
         <SearchCommand />
         {children}
-      </Provider>
+      </StoreProvider>
     </main>
   );
 };
