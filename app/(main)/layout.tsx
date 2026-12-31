@@ -23,7 +23,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
   if (!isAuthenticated) redirect("/");
 
   return (
-    <main className="w-full h-full flex gap-4">
+    <main className="w-full h-full flex">
       <StoreProvider>
         <Sidebar />
         <SearchCommand />

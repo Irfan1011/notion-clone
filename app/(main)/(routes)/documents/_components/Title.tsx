@@ -45,11 +45,11 @@ const Title = ({ initialData }: TitleProps) => {
   };
 
   return (
-    <div className="mt-4 ml-6">
+    <>
       {initialData.icon && <p>{initialData.icon}</p>}
       {isEditing ? (
         <Input
-          className="h-auto px-2 focus-visible:ring-transparent"
+          className="h-auto w-fit px-2 focus-visible:ring-transparent"
           ref={inputRef}
           onClick={enableInput}
           onBlur={disableInput}
@@ -67,12 +67,12 @@ const Title = ({ initialData }: TitleProps) => {
           {initialData.title}
         </Button>
       )}
-    </div>
+    </>
   );
 };
 
 export default Title;
 
 Title.Skeleton = () => {
-  return <Skeleton className="w-20 h-8 mt-4 ml-6 rounded-md" />;
+  return <Skeleton className="w-20 h-8 rounded-md" />;
 };
